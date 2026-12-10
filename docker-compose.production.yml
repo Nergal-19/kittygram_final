@@ -12,6 +12,7 @@ services:
     env_file: .env
     volumes:
       - pg_data:/var/lib/postgresql/data
+    restart: unless-stopped
 
   backend:
     image: nergal19/kittygram_backend
@@ -21,6 +22,7 @@ services:
     volumes:
       - static:/app/collected_static
       - media:/app/media
+    restart: unless-stopped
 
   frontend:
     env_file: .env
@@ -39,3 +41,4 @@ services:
     volumes:
       - static:/static
       - media:/media
+    restart: unless-stopped
